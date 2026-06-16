@@ -1,0 +1,246 @@
+{% extends "base.html" %}
+
+{% block title %}
+Final Production Package — {{ project.title }}
+{% endblock %}
+
+{% block content %}
+<section class="page-shell glass-card">
+
+  <p class="eyebrow">Final Movie Production Package</p>
+
+  <h1>{{ project.title }}</h1>
+
+  <p style="color: var(--muted);">
+    Complete AI-generated film package created by Movie Drashya Director.
+  </p>
+
+  <hr style="margin: 35px 0; border-color: rgba(255,255,255,0.12);">
+
+  <h2>Movie Title</h2>
+  <div class="glass-card">
+    <p>{{ project.movie.title }}</p>
+  </div>
+
+  <h2>Story Idea</h2>
+  <div class="glass-card">
+    <p>{{ project.idea|linebreaks }}</p>
+  </div>
+
+  <h2>Synopsis</h2>
+  <div class="glass-card">
+    <p>{{ project.movie.synopsis|linebreaks }}</p>
+  </div>
+
+  <h2>Full Treatment</h2>
+  <div class="glass-card">
+    <p>{{ project.movie.treatment|linebreaks }}</p>
+  </div>
+
+  <h2>Predictions</h2>
+  <div class="feature-grid">
+    <article class="glass-card">
+      <h3>IMDb Prediction</h3>
+      <p>{{ project.movie.imdb_prediction }}/10</p>
+    </article>
+
+    <article class="glass-card">
+      <h3>Rotten Tomatoes Prediction</h3>
+      <p>{{ project.movie.rotten_tomatoes_prediction }}%</p>
+    </article>
+
+    <article class="glass-card">
+      <h3>Box Office Prediction</h3>
+      <p>${{ project.movie.box_office_prediction }}</p>
+    </article>
+  </div>
+
+  <h2>Movie Budget</h2>
+  <div class="glass-card">
+    <p>${{ project.movie.budget_estimate }}</p>
+  </div>
+
+  <h2>Characters & Character Arcs</h2>
+
+  <div class="project-grid">
+    {% for character in project.characters.all %}
+      <article class="glass-card project-card">
+        <h3>{{ character.name }}</h3>
+        <p><strong>Role:</strong> {{ character.role }}</p>
+        <p><strong>Personality:</strong> {{ character.personality }}</p>
+        <p><strong>Backstory:</strong> {{ character.backstory }}</p>
+        <p><strong>Character Arc:</strong> {{ character.arc }}</p>
+        <p><strong>Casting Suggestion:</strong> {{ character.casting_suggestion }}</p>
+      </article>
+    {% empty %}
+      <article class="glass-card">
+        <p>No characters generated yet.</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <h2>Scenes & Camera Angles</h2>
+
+  <div class="project-grid">
+    {% for scene in project.scenes.all %}
+      <article class="glass-card project-card">
+        <p class="eyebrow">Scene {{ scene.number }}</p>
+        <h3>{{ scene.title }}</h3>
+        <p><strong>Location:</strong> {{ scene.location }}</p>
+        <p><strong>Mood:</strong> {{ scene.mood }}</p>
+        <p><strong>Description:</strong> {{ scene.description }}</p>
+        <p><strong>Camera Angles:</strong> {{ scene.camera_angles }}</p>
+      </article>
+    {% empty %}
+      <article class="glass-card">
+        <p>No scenes generated yet.</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <h2>Dialogues</h2>
+
+  <div class="project-grid">
+    {% for scene in project.scenes.all %}
+      {% for dialogue in scene.dialogues.all %}
+        <article class="glass-card project-card">
+          <p class="eyebrow">{{ dialogue.emotion }}</p>
+          <h3>{{ dialogue.character.name }}</h3>
+          <p>{{ dialogue.line }}</p>
+        </article>
+      {% empty %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <h2>Storyboard Prompts</h2>
+
+  <div class="project-grid">
+    {% for scene in project.scenes.all %}
+      {% for frame in scene.storyboards.all %}
+        <article class="glass-card project-card">
+          <p class="eyebrow">Frame {{ frame.frame_number }}</p>
+          <h3>{{ scene.title }}</h3>
+          <p><strong>Prompt:</strong> {{ frame.image_prompt }}</p>
+          <p><strong>Composition:</strong> {{ frame.composition }}</p>
+          <p><strong>Lens:</strong> {{ frame.lens }}</p>
+          <p><strong>Lighting:</strong> {{ frame.lighting }}</p>
+        </article>
+      {% empty %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+
+  <h2>Poster Prompt</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Poster" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Trailer Script</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Trailer" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Music Direction</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Music" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Sound Design</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Sound" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Marketing Campaign</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Marketing" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>OTT Strategy</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "OTT" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Audience Prediction</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Audience" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Franchise Plan</h2>
+  {% for run in project.agent_runs.all %}
+    {% if "Universe" in run.agent.name %}
+      <div class="glass-card">
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h2>All AI Agent Outputs</h2>
+
+  <div class="project-grid">
+    {% for run in project.agent_runs.all %}
+      <article class="glass-card project-card">
+        <p class="eyebrow">{{ run.status }}</p>
+        <h3>{{ run.agent.name }}</h3>
+        <p>{{ run.output_payload.summary|linebreaks }}</p>
+        <small>Tokens used: {{ run.token_count }}</small>
+      </article>
+    {% empty %}
+      <article class="glass-card">
+        <p>No agent outputs found.</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top: 35px;">
+    <a class="btn" href="{% url 'studio:workspace' project.slug %}">
+      Back to Workspace
+    </a>
+
+    <a class="btn btn-soft" href="{% url 'studio:live_production' project.slug %}">
+      Live Production
+    </a>
+
+    <a class="btn btn-soft" href="{% url 'studio:dashboard' %}">
+      Dashboard
+    </a>
+  </div>
+
+</section>
+{% endblock %}

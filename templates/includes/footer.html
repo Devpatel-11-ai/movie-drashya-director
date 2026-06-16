@@ -1,0 +1,17 @@
+<footer class="footer">
+  <div>
+    <strong>{{ BRAND_NAME }}</strong>
+    <p>{{ BRAND_TAGLINE }}</p>
+  </div>
+
+  <div class="footer-links">
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'pricing' %}">Pricing</a>
+    <a href="{% url 'privacy' %}">Privacy</a>
+    <a href="{% url 'terms' %}">Terms</a>
+  </div>
+
+  <div class="credit">
+    {{ CREDIT_LINE }} © 2026
+  </div>
+</footer>

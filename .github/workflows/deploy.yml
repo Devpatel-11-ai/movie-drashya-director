@@ -1,0 +1,7 @@
+name: Deploy
+on: {workflow_dispatch: {}}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Connect this workflow to Railway, Render, or your Docker host."

@@ -1,0 +1,1 @@
+.auth-shell{min-height:80vh;display:grid;place-items:center;padding:40px}.auth-card{width:min(520px,100%)}.auth-card input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:white}.auth-card label{display:block;margin:14px 0 6px;color:var(--muted)}

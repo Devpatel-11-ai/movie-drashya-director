@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% load studio_tags %}
+
+{% block extra_js %}
+<script src="/static/js/websocket.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="page-shell glass-card" data-project-id="{{ project.id }}">
+  <p class="eyebrow">Live AI Production</p>
+
+  <h1>{{ project.title }}</h1>
+
+  <p id="stage">
+    {{ project.current_stage|default:"Starting agents..." }}
+  </p>
+
+  <div class="progress">
+    <span id="progress-bar" style="width: {{ project.progress|percent_width }};"></span>
+  </div>
+
+  <div id="agent-feed" class="agent-feed"></div>
+
+  <hr style="margin: 35px 0; border-color: rgba(255,255,255,0.12);">
+
+  <h2>Final Movie Production Package</h2>
+
+  <div class="feature-grid">
+    <article class="glass-card">
+      <h3>Status</h3>
+      <p>{{ project.status }}</p>
+    </article>
+
+    <article class="glass-card">
+      <h3>Progress</h3>
+      <p>{{ project.progress }}%</p>
+    </article>
+
+    <article class="glass-card">
+      <h3>Current Stage</h3>
+      <p>{{ project.current_stage }}</p>
+    </article>
+  </div>
+
+  <h2>AI Agent Outputs</h2>
+
+  <div class="project-grid">
+    {% for run in project.agent_runs.all %}
+      <article class="glass-card project-card">
+        <p class="eyebrow">{{ run.status }}</p>
+        <h3>{{ run.agent.name }}</h3>
+
+        {% if run.output_payload.summary %}
+          <p>{{ run.output_payload.summary|linebreaks }}</p>
+        {% else %}
+          <p>No output available yet.</p>
+        {% endif %}
+
+        <small>Tokens used: {{ run.token_count }}</small>
+      </article>
+    {% empty %}
+      <article class="glass-card">
+        <h3>No agent runs found</h3>
+        <p>Run AI Film Studio again from the workspace.</p>
+      </article>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top: 30px;">
+    <a class="btn" href="{% url 'studio:workspace' project.slug %}">
+      Back to Workspace
+    </a>
+
+    <a class="btn btn-soft" href="{% url 'studio:dashboard' %}">
+      Dashboard
+    </a>
+  </div>
+</section>
+{% endblock %}

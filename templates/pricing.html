@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}
+Pricing — {{ BRAND_NAME }}
+{% endblock %}
+
+{% block content %}
+<section class="page-shell">
+  <p class="eyebrow">Pricing</p>
+  <h1>Premium AI Studio Plans</h1>
+
+  <p style="color: var(--muted); max-width: 760px;">
+    Select a plan for creating AI-powered movie production packages. Pricing
+    plans are managed manually from the Django admin panel.
+  </p>
+
+  <div class="feature-grid" style="margin-top: 30px;">
+    {% for plan in pricing_plans %}
+      <article class="glass-card price-card {% if plan.is_featured %}featured-plan{% endif %}">
+        {% if plan.badge %}
+          <p class="plan-badge">{{ plan.badge }}</p>
+        {% endif %}
+
+        <h3>{{ plan.name }}</h3>
+        <p>{{ plan.subtitle }}</p>
+
+        <div class="price-text">
+          {% if plan.price %}
+            <strong>{{ plan.currency }}{{ plan.price }}</strong>
+            <span>/ {{ plan.get_billing_cycle_display }}</span>
+          {% else %}
+            <strong>Custom</strong>
+          {% endif %}
+        </div>
+
+        <div class="pricing-features">
+          {{ plan.features|linebreaksbr }}
+        </div>
+
+        <a class="btn" href="{{ plan.cta_url }}">
+          {{ plan.cta_text }}
+        </a>
+      </article>
+    {% empty %}
+      <article class="glass-card">
+        <h3>No pricing plans found</h3>
+        <p>
+          Go to Django Admin → Studio → Pricing plans and add your first plan.
+        </p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

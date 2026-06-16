@@ -1,0 +1,21 @@
+from studio.ai.schemas import WorkflowStage
+PRODUCTION_STAGES = [
+    WorkflowStage("director", "Director Agent", 5),
+    WorkflowStage("screenwriter", "Screenwriter Agent", 11),
+    WorkflowStage("character_designer", "Character Designer", 16),
+    WorkflowStage("dialogue_writer", "Dialogue Writer", 22),
+    WorkflowStage("storyboard_artist", "Storyboard Artist", 27),
+    WorkflowStage("cinematographer", "Cinematographer", 33),
+    WorkflowStage("music_composer", "Music Composer", 38),
+    WorkflowStage("sound_designer", "Sound Designer", 44),
+    WorkflowStage("poster_designer", "Poster Designer", 50),
+    WorkflowStage("trailer_editor", "Trailer Editor", 55),
+    WorkflowStage("casting_director", "Casting Director", 61),
+    WorkflowStage("scene_optimizer", "Scene Optimizer", 66),
+    WorkflowStage("audience_simulator", "Audience Simulator", 72),
+    WorkflowStage("marketing_manager", "Marketing Manager", 77),
+    WorkflowStage("ott_strategy", "OTT Strategy Agent", 83),
+    WorkflowStage("universe_builder", "Movie Universe Builder", 88),
+    WorkflowStage("box_office_predictor", "Box Office Predictor", 94),
+    WorkflowStage("moderator", "Moderator Agent", 100),
+]

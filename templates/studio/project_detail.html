@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<section class="page-shell glass-card"><h1>{{ project.title }}</h1><p>{{ project.idea }}</p><a class="btn" href="{% url 'studio:workspace' project.slug %}">Open Workspace</a></section>{% endblock %}

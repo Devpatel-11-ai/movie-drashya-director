@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ BRAND_NAME }} — AI Film Studio
+{% endblock %}
+
+{% block content %}
+
+<section class="landing-hero">
+  <div class="hero-orb hero-orb-one"></div>
+  <div class="hero-orb hero-orb-two"></div>
+
+  <div class="landing-hero-content fade-in">
+    <p class="eyebrow">AI Film Studio Founded by Dev Patel</p>
+
+    <h1>Turn one movie idea into a complete cinematic universe.</h1>
+
+    <p class="hero-copy">
+      Movie Drashya Director is an AI-powered filmmaking operating system that
+      transforms your raw idea into story, characters, scenes, dialogue,
+      storyboards, trailer scripts, poster prompts, marketing campaigns, OTT
+      strategy, and box office predictions.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn btn-large" href="{% url 'studio:new_project' %}">
+        Start Creating Movie
+      </a>
+
+      <a class="btn btn-soft btn-large" href="{% url 'pricing' %}">
+        View Pricing
+      </a>
+    </div>
+
+    <div class="hero-badge-grid">
+      <div class="metric-pill">
+        <strong>18+</strong>
+        <span>AI Agents</span>
+      </div>
+
+      <div class="metric-pill">
+        <strong>100%</strong>
+        <span>Production Workflow</span>
+      </div>
+
+      <div class="metric-pill">
+        <strong>AI</strong>
+        <span>Film Studio OS</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="studio-preview glass-card">
+    <div class="preview-header">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <p class="eyebrow">Live Agent Pipeline</p>
+    <h2>From imagination to cinema package.</h2>
+
+    <ul class="timeline">
+      <li><strong>Director Agent</strong><span>Builds cinematic vision</span></li>
+      <li><strong>Screenwriter Agent</strong><span>Creates story and structure</span></li>
+      <li><strong>Character Designer</strong><span>Builds arcs and personalities</span></li>
+      <li><strong>Storyboard Artist</strong><span>Creates visual prompts</span></li>
+      <li><strong>Marketing Manager</strong><span>Plans launch campaign</span></li>
+      <li><strong>Box Office Predictor</strong><span>Predicts commercial performance</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="section-heading">
+    <p class="eyebrow">Why Movie Drashya Director</p>
+    <h2>This is not a chatbot. This is an AI production company.</h2>
+    <p>
+      Each agent works like a specialist department inside a modern film studio.
+      The user becomes the producer. AI becomes the creative team.
+    </p>
+  </div>
+
+  <div class="feature-grid">
+    <article class="glass-card">
+      <h3>AI Director</h3>
+      <p>
+        Converts your raw idea into a premium cinematic vision with theme,
+        tone, visual style, and emotional direction.
+      </p>
+    </article>
+
+    <article class="glass-card">
+      <h3>AI Writer Room</h3>
+      <p>
+        Generates screenplay structure, character arcs, dialogue, scenes, and
+        cinematic story beats.
+      </p>
+    </article>
+
+    <article class="glass-card">
+      <h3>AI Visual Studio</h3>
+      <p>
+        Creates poster prompts, storyboard prompts, camera angles, lighting
+        direction, and trailer concepts.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="section-shell split-section">
+  <div>
+    <p class="eyebrow">Production Workflow</p>
+    <h2>One idea. Multiple expert agents. One final movie package.</h2>
+    <p>
+      The platform runs a professional AI workflow from ideation to pitch-ready
+      production. Every stage is saved, tracked, and displayed in the dashboard.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="{% url 'studio:new_project' %}">
+        Create Production Workspace
+      </a>
+    </div>
+  </div>
+
+  <div class="agent-grid">
+    <span class="agent-chip">Director Agent</span>
+    <span class="agent-chip">Screenwriter Agent</span>
+    <span class="agent-chip">Dialogue Writer</span>
+    <span class="agent-chip">Storyboard Artist</span>
+    <span class="agent-chip">Poster Designer</span>
+    <span class="agent-chip">Trailer Editor</span>
+    <span class="agent-chip">Music Composer</span>
+    <span class="agent-chip">Sound Designer</span>
+    <span class="agent-chip">Audience Simulator</span>
+    <span class="agent-chip">OTT Strategy Agent</span>
+    <span class="agent-chip">Marketing Manager</span>
+    <span class="agent-chip">Box Office Predictor</span>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="section-heading">
+    <p class="eyebrow">What It Generates</p>
+    <h2>Complete movie production package.</h2>
+  </div>
+
+  <div class="feature-grid feature-grid-four">
+    <article class="glass-card mini-card">Movie Title</article>
+    <article class="glass-card mini-card">Story & Synopsis</article>
+    <article class="glass-card mini-card">Characters</article>
+    <article class="glass-card mini-card">Dialogues</article>
+    <article class="glass-card mini-card">Scenes</article>
+    <article class="glass-card mini-card">Camera Angles</article>
+    <article class="glass-card mini-card">Storyboard Prompts</article>
+    <article class="glass-card mini-card">Poster Prompt</article>
+    <article class="glass-card mini-card">Trailer Script</article>
+    <article class="glass-card mini-card">Music Direction</article>
+    <article class="glass-card mini-card">OTT Strategy</article>
+    <article class="glass-card mini-card">Box Office Prediction</article>
+  </div>
+</section>
+
+<section class="section-shell">
+  <div class="section-heading">
+    <p class="eyebrow">Pricing</p>
+    <h2>Choose your AI film studio plan.</h2>
+  </div>
+
+  <div class="feature-grid">
+    {% for plan in pricing_plans %}
+      <article class="glass-card price-card {% if plan.is_featured %}featured-plan{% endif %}">
+        {% if plan.badge %}
+          <p class="plan-badge">{{ plan.badge }}</p>
+        {% endif %}
+
+        <h3>{{ plan.name }}</h3>
+        <p>{{ plan.subtitle }}</p>
+
+        <div class="price-text">
+          {% if plan.price %}
+            <strong>{{ plan.currency }}{{ plan.price }}</strong>
+            <span>/ {{ plan.get_billing_cycle_display }}</span>
+          {% else %}
+            <strong>Custom</strong>
+          {% endif %}
+        </div>
+
+        <p>{{ plan.features|linebreaksbr }}</p>
+
+        <a class="btn" href="{{ plan.cta_url }}">
+          {{ plan.cta_text }}
+        </a>
+      </article>
+    {% empty %}
+      <article class="glass-card price-card">
+        <p class="plan-badge">Starter</p>
+        <h3>Creator</h3>
+        <p>For students, creators, and portfolio builders.</p>
+        <div class="price-text">
+          <strong>$0</strong>
+          <span>/ demo</span>
+        </div>
+        <p>
+          Create AI movie projects<br>
+          Generate production package<br>
+          View agent workflow
+        </p>
+        <a class="btn" href="{% url 'studio:new_project' %}">Start Free</a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section-shell final-cta glass-card">
+  <p class="eyebrow">Movie Drashya Director</p>
+  <h2>Where imagination becomes cinema through AI.</h2>
+  <p>
+    Designed & Developed by Dev Patel as a professional AI engineering,
+    Django, and multi-agent portfolio project.
+  </p>
+
+  <div class="hero-actions">
+    <a class="btn btn-large" href="{% url 'studio:new_project' %}">
+      Build Your First Movie
+    </a>
+  </div>
+</section>
+
+{% endblock %}

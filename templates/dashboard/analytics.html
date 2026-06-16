@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<div class="app-layout">{% include "includes/sidebar.html" %}<section class="dashboard-main"><h1>Analytics</h1><article class="glass-card"><h3>Token Usage</h3><p>Total tokens: {{ token_summary.total_tokens }}</p><p>Estimated cost: ${{ token_summary.cost_usd }}</p></article></section></div>{% endblock %}
